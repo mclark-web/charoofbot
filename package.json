@@ -13,6 +13,7 @@
     "test": "tsx --test lib/age.test.ts lib/format.test.ts lib/detect.test.ts lib/real-rules.test.ts lib/narrative-keywords.test.ts lib/site-urls.test.ts lib/legacy-host-redirect.test.ts components/gc-scale.test.ts components/logo-link.test.ts"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "next": "16.4.6",
     "react": "19.2.8",
     "react-dom": "19.2.8",
