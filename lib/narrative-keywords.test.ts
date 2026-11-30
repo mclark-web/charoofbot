@@ -179,10 +179,10 @@ describe("phrase-search keyword sanity", () => {
       }
       return [current, previous];
     };
-    assert.deepEqual(tally("fed-rates"), [303, 44]);
-    // The loose rule, before the foreign-election gate, is 163 vs 41.
-    // The gate removes the other countries' contests.
-    assert.deepEqual(tally("us-elections"), [141, 40]);
+    // Last seven Eastern days are 23–29 Nov. The prior seven are 16–22 Nov.
+    assert.deepEqual(tally("fed-rates"), [228, 303]);
+    assert.deepEqual(tally("us-elections"), [153, 151]);
+    // The foreign-election gate still removes the other countries' contests.
     let removed = 0;
     for (const row of posts) {
       const day = row.created_at.slice(0, 10);

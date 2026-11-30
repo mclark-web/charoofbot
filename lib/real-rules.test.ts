@@ -834,29 +834,29 @@ describe("real corpus after the rules", () => {
     assert.equal(immigration.reposters.under30d, 0);
     assert.equal(market?.reposters, null);
     const ranked = [...report.narratives].sort(compareNarrativesByCopycat);
-    // Cuba is still the most copied share after the 22 Nov refresh. Fed week
-    // is 20 copies out of 101 posts.
+    // Cuba is still the most copied share after the 29 Nov refresh. Fed week
+    // is 20 copies out of 126 posts.
     assert.equal(ranked[0]?.id, "cuba");
     assert.equal(ranked[0]?.originAccount, "lequotidien509E");
     assert.equal(ranked[0]?.clonePosts, 11);
-    assert.equal(ranked[0]?.postCount, 36);
+    assert.equal(ranked[0]?.postCount, 37);
     const fedWeek = report.narratives.find((item) => item.id === "fed-week");
     assert.equal(fedWeek?.originAccount, "Reuters");
     assert.equal(fedWeek?.clonePosts, 20);
-    assert.equal(fedWeek?.postCount, 99);
-    assert.equal(immigration.clonePosts, 13);
-    assert.equal(immigration.postCount, 201);
-    assert.equal(report.clock.end, "2026-11-22");
-    assert.equal(report.clock.asOf, "2026-11-22T21:59:16.000Z");
-    assert.equal(report.totals.postCount, 15803);
+    assert.equal(fedWeek?.postCount, 126);
+    assert.equal(immigration.clonePosts, 14);
+    assert.equal(immigration.postCount, 328);
+    assert.equal(report.clock.end, "2026-11-29");
+    assert.equal(report.clock.asOf, "2026-11-29T21:45:42.000Z");
+    assert.equal(report.totals.postCount, 21418);
     assert.equal(report.totals.narrativeCount, 22);
-    assert.equal(report.totals.clonePostCount, 719);
-    assert.equal(report.totals.clusterCount, 339);
+    assert.equal(report.totals.clonePostCount, 790);
+    assert.equal(report.totals.clusterCount, 391);
     assert.equal(ranked.at(-1)?.id, "uap");
     const iran = report.narratives.find((item) => item.id === "iran");
-    assert.equal(iran?.postCount, 612);
-    assert.equal(iran?.clonePosts, 16);
-    assert.equal(iran?.accountCount, 95);
+    assert.equal(iran?.postCount, 944);
+    assert.equal(iran?.clonePosts, 26);
+    assert.equal(iran?.accountCount, 98);
     const originOf = (id: string) => report.narratives.find((item) => item.id === id);
     assert.equal(originOf("nvidia-leadership")?.originAccount, "FirstSquawk");
     assert.equal(originOf("iran-gulf")?.originAccount, "SpiritsView");
@@ -869,7 +869,7 @@ describe("real corpus after the rules", () => {
         (edge.source === "houthis-red-sea" && edge.target === "iran-gulf") ||
         (edge.source === "iran-gulf" && edge.target === "houthis-red-sea"),
     );
-    assert.equal(gulf?.sharedAccounts, 64);
+    assert.equal(gulf?.sharedAccounts, 67);
     assert.ok(
       report.posts.every((post) => post.url?.startsWith("https://x.com/") && post.url.includes(`/status/${post.id}`)),
     );
@@ -938,15 +938,18 @@ describe("real corpus after the rules", () => {
     // That near copy is weight 55 and crosses the clone line, so the account is Clone.
     // The old notEqual(Clone) described the truncation false negative, before this match counted.
     assert.equal(whales.label, "Clone");
-    // Diesel near of CNBC is 55. The Fink template inside kreia's cluster is 45.
-    // The copy score is the highest single-post weight, so GC is 100 minus 55.
-    assert.equal(whales.cloneScore, THRESHOLDS.cloneNearWeight);
-    assert.equal(whales.gcScore, 100 - THRESHOLDS.cloneNearWeight);
+    // The 23 Nov timeline adds an exact copy of AP (2124697506269515785 of
+    // 2124566573813760317). Exact weight 70 is above the diesel near copy, so
+    // the copy score is 70.
+    assert.equal(whales.cloneScore, THRESHOLDS.cloneExactWeight);
+    assert.equal(whales.gcScore, 100 - THRESHOLDS.cloneExactWeight);
 
     assert.equal(cheddar.label, "Originator");
-    assert.equal(cheddar.cloneScore, 0);
+    // One 23 Nov template of FirstSquawk's Jensen line (2124871259926483432 of
+    // 2124864644947030122) records template weight. One template does not label Clone.
+    assert.equal(cheddar.cloneScore, THRESHOLDS.cloneTemplateWeight);
     assert.equal(cheddar.ampScore, 0);
-    assert.equal(cheddar.gcScore, 100);
+    assert.equal(cheddar.gcScore, 100 - THRESHOLDS.cloneTemplateWeight);
 
     const joshuaCopy = report.posts.find((item) => item.id === "2111544732405121126");
     assert.equal(joshuaCopy?.role, "attributed");
@@ -1201,10 +1204,11 @@ describe("real corpus after the rules", () => {
     assert.equal(naagesh?.gcScore, 100);
   });
 
-  it("lists a tracked account with no posts as not graded", () => {
+  it("keeps a tracked account under the minimum sample ungraded", () => {
     const quinn = report.accounts.find((item) => item.handle === "quinnallen23");
     assert.ok(quinn);
-    assert.equal(quinn.postCount, 0);
+    // The 29 Nov timeline has three posts, still under the five-post sample.
+    assert.equal(quinn.postCount, 3);
     assert.equal(quinn.graded, false);
   });
 
