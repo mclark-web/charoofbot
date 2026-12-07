@@ -834,28 +834,28 @@ describe("real corpus after the rules", () => {
     assert.equal(immigration.reposters.under30d, 0);
     assert.equal(market?.reposters, null);
     const ranked = [...report.narratives].sort(compareNarrativesByCopycat);
-    // Cuba is still the most copied share after the 29 Nov refresh. Fed week
-    // is 20 copies out of 126 posts.
+    // Cuba is still the most copied share after the 6 Dec refresh. Fed week
+    // is 20 copies out of 184 posts.
     assert.equal(ranked[0]?.id, "cuba");
     assert.equal(ranked[0]?.originAccount, "lequotidien509E");
     assert.equal(ranked[0]?.clonePosts, 11);
-    assert.equal(ranked[0]?.postCount, 37);
+    assert.equal(ranked[0]?.postCount, 40);
     const fedWeek = report.narratives.find((item) => item.id === "fed-week");
     assert.equal(fedWeek?.originAccount, "Reuters");
     assert.equal(fedWeek?.clonePosts, 20);
-    assert.equal(fedWeek?.postCount, 126);
-    assert.equal(immigration.clonePosts, 14);
-    assert.equal(immigration.postCount, 328);
-    assert.equal(report.clock.end, "2026-11-29");
-    assert.equal(report.clock.asOf, "2026-11-29T21:45:42.000Z");
-    assert.equal(report.totals.postCount, 21418);
+    assert.equal(fedWeek?.postCount, 184);
+    assert.equal(immigration.clonePosts, 15);
+    assert.equal(immigration.postCount, 442);
+    assert.equal(report.clock.end, "2026-12-06");
+    assert.equal(report.clock.asOf, "2026-12-06T21:58:20.000Z");
+    assert.equal(report.totals.postCount, 27469);
     assert.equal(report.totals.narrativeCount, 22);
-    assert.equal(report.totals.clonePostCount, 790);
-    assert.equal(report.totals.clusterCount, 391);
+    assert.equal(report.totals.clonePostCount, 868);
+    assert.equal(report.totals.clusterCount, 459);
     assert.equal(ranked.at(-1)?.id, "uap");
     const iran = report.narratives.find((item) => item.id === "iran");
-    assert.equal(iran?.postCount, 944);
-    assert.equal(iran?.clonePosts, 26);
+    assert.equal(iran?.postCount, 1312);
+    assert.equal(iran?.clonePosts, 39);
     assert.equal(iran?.accountCount, 98);
     const originOf = (id: string) => report.narratives.find((item) => item.id === id);
     assert.equal(originOf("nvidia-leadership")?.originAccount, "FirstSquawk");
