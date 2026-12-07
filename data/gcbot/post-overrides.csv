@@ -94,7 +94,7 @@ post_id,action,new_narrative,reason
 2127858203417588201,exclude,,"No iran topic keywords, and no other narrative fits"
 2128174229698875660,exclude,,"No iran topic keywords, and no other narrative fits"
 2128206522773553332,exclude,,"No iran topic keywords, and no other narrative fits"
-2128220507455750530,retag,europe-protests,"Topic keywords match europe-protests, not iran"
+2128220507455750530,exclude,,"No iran topic keywords, and no other narrative fits"
 2128285588898107715,exclude,,"No iran topic keywords, and no other narrative fits"
 2128285589577568658,exclude,,"No iran topic keywords, and no other narrative fits"
 2128285590265405865,exclude,,"No iran topic keywords, and no other narrative fits"
@@ -105,3 +105,4 @@ post_id,action,new_narrative,reason
 2128285593528684801,exclude,,"No iran topic keywords, and no other narrative fits"
 2128285594195497195,exclude,,"No iran topic keywords, and no other narrative fits"
 2128421452978221098,exclude,,"No us-elections topic keywords, and no other narrative fits"
+2128600214021795994,exclude,,"Diplomatic protest to an envoy, not a street protest"

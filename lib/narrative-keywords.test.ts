@@ -87,6 +87,8 @@ describe("phrase-search keyword sanity", () => {
     assert.equal(byId.get("2112907268014657717")?.narrativeId, null);
     assert.equal(byId.get("2112897467184505003")?.narrativeId, null);
     assert.equal(byId.get("2112909974661984445")?.narrativeId, "europe-protests");
+    assert.equal(byId.get("2128220507455750530")?.narrativeId, null);
+    assert.equal(byId.get("2128600214021795994")?.narrativeId, null);
     assert.equal(byId.get("2112562361361912027")?.narrativeId, "immigration");
     assert.equal(byId.get("2112811230637220130")?.narrativeId, "iran");
 

@@ -49,6 +49,23 @@ export const OFF_TOPIC_ALIEN_POSTS: ReadonlySet<string> = new Set([
   "2112919514274742311",
 ]);
 
+/**
+ * A government lodging a protest with an envoy is not a street protest.
+ * "protests" still matches the Europe keyword, so the row is excluded by id.
+ */
+export const DIPLOMATIC_PROTEST_POSTS: ReadonlySet<string> = new Set([
+  "2128600214021795994",
+]);
+
+/**
+ * Places on the Europe protests card: France, Spain, Italy, the UK, and Greece.
+ * Paris, London, Frankfurt, Germany, and Macron are the same set the loader
+ * already requires. A bare "protest" does not move a post into that narrative.
+ */
+const EUROPE_PLACE_RE =
+  /frankfurt|\bparis\b|\bgermany\b|\bfrance\b|\bmacron\b|\bspain\b|\bitaly\b|\bgreece\b|\blondon\b|\buk\b/i;
+const URL_RE = /https?:\/\/\S+/g;
+
 export type OverrideAction = "retag" | "exclude";
 
 export type KeywordOverride = {
@@ -133,7 +150,13 @@ function narrativeKept(
   byId: ReadonlyMap<string, KeywordPost>,
   stack: Set<string>,
 ): string {
-  if (stack.has(post.postId) || OFF_TOPIC_ALIEN_POSTS.has(post.postId)) return "";
+  if (
+    stack.has(post.postId) ||
+    OFF_TOPIC_ALIEN_POSTS.has(post.postId) ||
+    DIPLOMATIC_PROTEST_POSTS.has(post.postId)
+  ) {
+    return "";
+  }
   const next = new Set(stack);
   next.add(post.postId);
   const tagged = post.narrativeId;
@@ -161,6 +184,8 @@ function keywordMove(post: KeywordPost): KeywordOverride | null {
   for (const candidate of PHRASE_NARRATIVE_IDS) {
     if (candidate === narrativeId) continue;
     if (!narrativeMatchesKeywords(candidate, text)) continue;
+    // Beirut and Lebanon name a protest. That is not France, Spain, Italy, the UK, or Greece.
+    if (candidate === "europe-protests" && !EUROPE_PLACE_RE.test(text.replace(URL_RE, " "))) continue;
     return {
       postId,
       action: "retag",
@@ -190,6 +215,14 @@ export function keywordOverride(
       action: "exclude",
       newNarrative: "",
       reason: "Video-game or movie aliens, not a UAP or immigration post",
+    };
+  }
+  if (DIPLOMATIC_PROTEST_POSTS.has(postId)) {
+    return {
+      postId,
+      action: "exclude",
+      newNarrative: "",
+      reason: "Diplomatic protest to an envoy, not a street protest",
     };
   }
   if (narrativeMatchesKeywords(narrativeId, text)) return null;

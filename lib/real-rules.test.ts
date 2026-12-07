@@ -844,6 +844,10 @@ describe("real corpus after the rules", () => {
     assert.equal(fedWeek?.originAccount, "Reuters");
     assert.equal(fedWeek?.clonePosts, 20);
     assert.equal(fedWeek?.postCount, 184);
+    // Beirut stays out. The Germany envoy line is a diplomatic protest, not a street protest.
+    const europe = report.narratives.find((item) => item.id === "europe-protests");
+    assert.equal(europe?.postCount, 162);
+    assert.equal(europe?.clonePosts, 12);
     assert.equal(immigration.clonePosts, 15);
     assert.equal(immigration.postCount, 442);
     assert.equal(report.clock.end, "2026-12-06");
