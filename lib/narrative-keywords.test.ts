@@ -87,6 +87,8 @@ describe("phrase-search keyword sanity", () => {
     assert.equal(byId.get("2112907268014657717")?.narrativeId, null);
     assert.equal(byId.get("2112897467184505003")?.narrativeId, null);
     assert.equal(byId.get("2112909974661984445")?.narrativeId, "europe-protests");
+    assert.equal(byId.get("2128220507455750530")?.narrativeId, null);
+    assert.equal(byId.get("2128600214021795994")?.narrativeId, null);
     assert.equal(byId.get("2112562361361912027")?.narrativeId, "immigration");
     assert.equal(byId.get("2112811230637220130")?.narrativeId, "iran");
 
@@ -179,9 +181,9 @@ describe("phrase-search keyword sanity", () => {
       }
       return [current, previous];
     };
-    // Last seven Eastern days are 23–29 Nov. The prior seven are 16–22 Nov.
-    assert.deepEqual(tally("fed-rates"), [228, 303]);
-    assert.deepEqual(tally("us-elections"), [153, 151]);
+    // Last seven Eastern days are 30 Nov–6 Dec. The prior seven are 23–29 Nov.
+    assert.deepEqual(tally("fed-rates"), [276, 245]);
+    assert.deepEqual(tally("us-elections"), [161, 161]);
     // The foreign-election gate still removes the other countries' contests.
     let removed = 0;
     for (const row of posts) {
