@@ -834,31 +834,31 @@ describe("real corpus after the rules", () => {
     assert.equal(immigration.reposters.under30d, 0);
     assert.equal(market?.reposters, null);
     const ranked = [...report.narratives].sort(compareNarrativesByCopycat);
-    // Cuba is still the most copied share after the 6 Dec refresh. Fed week
-    // is 20 copies out of 184 posts.
+    // Cuba is still the most copied share after the 27 Dec refresh. Fed week
+    // is 20 copies out of 203 posts.
     assert.equal(ranked[0]?.id, "cuba");
     assert.equal(ranked[0]?.originAccount, "lequotidien509E");
     assert.equal(ranked[0]?.clonePosts, 11);
-    assert.equal(ranked[0]?.postCount, 40);
+    assert.equal(ranked[0]?.postCount, 64);
     const fedWeek = report.narratives.find((item) => item.id === "fed-week");
     assert.equal(fedWeek?.originAccount, "Reuters");
     assert.equal(fedWeek?.clonePosts, 20);
-    assert.equal(fedWeek?.postCount, 184);
+    assert.equal(fedWeek?.postCount, 203);
     // Beirut stays out. The Germany envoy line is a diplomatic protest, not a street protest.
     const europe = report.narratives.find((item) => item.id === "europe-protests");
-    assert.equal(europe?.postCount, 162);
+    assert.equal(europe?.postCount, 180);
     assert.equal(europe?.clonePosts, 12);
-    assert.equal(immigration.clonePosts, 15);
-    assert.equal(immigration.postCount, 442);
-    assert.equal(report.clock.end, "2026-12-06");
-    assert.equal(report.clock.asOf, "2026-12-06T21:58:20.000Z");
-    assert.equal(report.totals.postCount, 27469);
+    assert.equal(immigration.clonePosts, 18);
+    assert.equal(immigration.postCount, 528);
+    assert.equal(report.clock.end, "2026-12-27");
+    assert.equal(report.clock.asOf, "2026-12-27T21:28:40.000Z");
+    assert.equal(report.totals.postCount, 34424);
     assert.equal(report.totals.narrativeCount, 22);
-    assert.equal(report.totals.clonePostCount, 868);
-    assert.equal(report.totals.clusterCount, 459);
+    assert.equal(report.totals.clonePostCount, 916);
+    assert.equal(report.totals.clusterCount, 514);
     assert.equal(ranked.at(-1)?.id, "uap");
     const iran = report.narratives.find((item) => item.id === "iran");
-    assert.equal(iran?.postCount, 1312);
+    assert.equal(iran?.postCount, 1438);
     assert.equal(iran?.clonePosts, 39);
     assert.equal(iran?.accountCount, 98);
     const originOf = (id: string) => report.narratives.find((item) => item.id === id);
