@@ -140,7 +140,8 @@ describe("phrase-search keyword sanity", () => {
     assert.equal(gulfLine?.narrativeId, "iran-gulf");
     assert.equal(gulfLine?.url, "https://x.com/CBSNews/status/2119188143802884363");
     assert.equal(cbsAccount?.label, "Clone+Amp");
-    assert.equal(cbsAccount?.clonePostCount, 1);
+    // Includes two Dec 19 / Dec 26 AP wire copies in the 27 Dec refresh alongside the Nov 7 Gulf line.
+    assert.equal(cbsAccount?.clonePostCount, 3);
     const philly = report.posts.find((post) => post.account === "CBSPhiladelphia");
     const phillyAccount = report.accounts.find((item) => item.handle === "CBSPhiladelphia");
     // Same domain, and the lede names CBS News, so Philadelphia is an Originator too.
@@ -181,9 +182,9 @@ describe("phrase-search keyword sanity", () => {
       }
       return [current, previous];
     };
-    // Last seven Eastern days are 30 Nov–6 Dec. The prior seven are 23–29 Nov.
-    assert.deepEqual(tally("fed-rates"), [276, 245]);
-    assert.deepEqual(tally("us-elections"), [161, 161]);
+    // Last seven Eastern days are 21–27 Dec. The prior seven are 14–20 Dec.
+    assert.deepEqual(tally("fed-rates"), [15, 19]);
+    assert.deepEqual(tally("us-elections"), [13, 18]);
     // The foreign-election gate still removes the other countries' contests.
     let removed = 0;
     for (const row of posts) {
@@ -193,6 +194,6 @@ describe("phrase-search keyword sanity", () => {
       const tight = keywordOf(row.text, row.created_at);
       if (loose === "us-elections" && tight !== "us-elections") removed += 1;
     }
-    assert.equal(removed, 38);
+    assert.equal(removed, 44);
   });
 });
